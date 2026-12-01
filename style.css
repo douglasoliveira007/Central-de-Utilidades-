@@ -1,0 +1,124 @@
+
+/* Configurações gerais */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #101827;
+    color: #ffffff;
+    min-height: 100vh;
+}
+
+/* Cabeçalho */
+header {
+    background: linear-gradient(135deg, #172b4d, #164e83);
+    text-align: center;
+    padding: 45px 20px;
+    border-bottom: 3px solid #38bdf8;
+}
+
+header h1 {
+    font-size: 2rem;
+    margin-bottom: 12px;
+}
+
+header p {
+    color: #cbd5e1;
+    font-size: 1rem;
+}
+
+/* Conteúdo principal */
+main {
+    width: 90%;
+    max-width: 1100px;
+    margin: 35px auto;
+}
+
+/* Apresentação */
+.apresentacao {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.apresentacao h2 {
+    color: #38bdf8;
+    margin-bottom: 10px;
+}
+
+/* Área das ferramentas */
+.ferramentas {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+/* Cards */
+.card {
+    background-color: #1e293b;
+    padding: 25px;
+    border-radius: 14px;
+    border: 1px solid #334155;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: #38bdf8;
+}
+
+.card h3 {
+    color: #38bdf8;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #cbd5e1;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+/* Botões */
+button {
+    background-color: #0284c7;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #0369a1;
+}
+
+/* Rodapé */
+footer {
+    background-color: #0b1220;
+    text-align: center;
+    padding: 22px;
+    margin-top: 50px;
+    color: #94a3b8;
+}
+
+/* Celulares */
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 1.6rem;
+    }
+
+    .ferramentas {
+        grid-template-columns: 1fr;
+    }
+
+    main {
+        width: 92%;
+    }
+}
+
