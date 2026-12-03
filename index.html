@@ -19,41 +19,93 @@
 
         <section class="apresentacao">
             <h2>Bem-vindo!</h2>
-            <p>Escolha uma das ferramentas abaixo para começar.</p>
+            <p>Escolha uma ferramenta e informe os dados para começar.</p>
         </section>
 
         <section class="ferramentas">
 
+            <!-- CALCULADORA DE DESCONTOS -->
             <div class="card">
                 <h3>Calculadora de Descontos</h3>
                 <p>Descubra quanto você economiza em suas compras.</p>
-                <button onclick="executarFerramenta('desconto')">
-                    Calcular desconto
-                </button>
+
+                <form id="formDesconto">
+                    <label for="preco">Preço original (R$)</label>
+                    <input type="number" id="preco" min="0.01" step="0.01" required>
+
+                    <label for="desconto">Desconto (%)</label>
+                    <input type="number" id="desconto" min="0" max="100" step="0.01" required>
+
+                    <button type="submit">Calcular desconto</button>
+                </form>
+
+                <div id="resultadoDesconto" class="resultado" aria-live="polite"></div>
             </div>
 
+            <!-- CALCULADORA DE PARCELAS -->
             <div class="card">
                 <h3>Calculadora de Parcelas</h3>
-                <p>Calcule o valor de cada parcela de uma compra.</p>
-                <button onclick="executarFerramenta('parcelas')">
-                    Calcular parcelas
-                </button>
+                <p>Calcule o valor de cada parcela sem juros.</p>
+
+                <form id="formParcelas">
+                    <label for="valorCompra">Valor total (R$)</label>
+                    <input type="number" id="valorCompra" min="0.01" step="0.01" required>
+
+                    <label for="quantidadeParcelas">Quantidade de parcelas</label>
+                    <input type="number" id="quantidadeParcelas" min="1" step="1" required>
+
+                    <button type="submit">Calcular parcelas</button>
+                </form>
+
+                <div id="resultadoParcelas" class="resultado" aria-live="polite"></div>
             </div>
 
+            <!-- SIMULADOR DE INVESTIMENTOS -->
             <div class="card">
                 <h3>Simulador de Investimentos</h3>
                 <p>Simule o crescimento do seu dinheiro.</p>
-                <button onclick="executarFerramenta('investimento')">
-                    Simular investimento
-                </button>
+
+                <form id="formInvestimento">
+                    <label for="valorInicial">Valor inicial (R$)</label>
+                    <input type="number" id="valorInicial" min="0" step="0.01" required>
+
+                    <label for="aporteMensal">Aporte mensal (R$)</label>
+                    <input type="number" id="aporteMensal" min="0" step="0.01" required>
+
+                    <label for="taxaMensal">Taxa mensal (%)</label>
+                    <input type="number" id="taxaMensal" min="0" step="0.01" required>
+
+                    <label for="meses">Período (meses)</label>
+                    <input type="number" id="meses" min="1" step="1" required>
+
+                    <button type="submit">Simular investimento</button>
+                </form>
+
+                <div id="resultadoInvestimento" class="resultado" aria-live="polite"></div>
             </div>
 
+            <!-- DIVISOR DE DESPESAS -->
             <div class="card">
                 <h3>Divisor de Despesas</h3>
-                <p>Divida despesas entre várias pessoas.</p>
-                <button onclick="executarFerramenta('despesas')">
-                    Dividir despesas
-                </button>
+                <p>Adicione despesas e divida o total entre as pessoas.</p>
+
+                <form id="formDespesa">
+                    <label for="descricaoDespesa">Descrição da despesa</label>
+                    <input type="text" id="descricaoDespesa" placeholder="Ex.: Alimentação" required>
+
+                    <label for="valorDespesa">Valor (R$)</label>
+                    <input type="number" id="valorDespesa" min="0.01" step="0.01" required>
+
+                    <button type="submit">Adicionar despesa</button>
+                </form>
+
+                <h4>Despesas cadastradas</h4>
+                <ul id="listaDespesas"></ul>
+
+                <label for="pessoas">Quantidade de pessoas</label>
+                <input type="number" id="pessoas" min="1" step="1" value="2">
+
+                <div id="resultadoDespesas" class="resultado" aria-live="polite"></div>
             </div>
 
         </section>
@@ -68,5 +120,6 @@
 
 </body>
 </html>
+
 
 
