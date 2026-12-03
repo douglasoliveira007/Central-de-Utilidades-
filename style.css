@@ -1,5 +1,5 @@
 
-/* Configurações gerais */
+/* CONFIGURAÇÕES GERAIS */
 * {
     margin: 0;
     padding: 0;
@@ -13,7 +13,7 @@ body {
     min-height: 100vh;
 }
 
-/* Cabeçalho */
+/* CABEÇALHO */
 header {
     background: linear-gradient(135deg, #172b4d, #164e83);
     text-align: center;
@@ -31,14 +31,14 @@ header p {
     font-size: 1rem;
 }
 
-/* Conteúdo principal */
+/* CONTEÚDO PRINCIPAL */
 main {
     width: 90%;
     max-width: 1100px;
     margin: 35px auto;
 }
 
-/* Apresentação */
+/* APRESENTAÇÃO */
 .apresentacao {
     text-align: center;
     margin-bottom: 35px;
@@ -49,14 +49,14 @@ main {
     margin-bottom: 10px;
 }
 
-/* Área das ferramentas */
+/* FERRAMENTAS */
 .ferramentas {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 22px;
 }
 
-/* Cards */
+/* CARTÕES */
 .card {
     background-color: #1e293b;
     padding: 25px;
@@ -66,7 +66,7 @@ main {
 }
 
 .card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-3px);
     border-color: #38bdf8;
 }
 
@@ -81,7 +81,41 @@ main {
     margin-bottom: 20px;
 }
 
-/* Botões */
+.card h4 {
+    color: #38bdf8;
+    margin: 20px 0 12px;
+}
+
+/* FORMULÁRIOS */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+label {
+    color: #cbd5e1;
+    font-size: 0.9rem;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #475569;
+    border-radius: 8px;
+    background-color: #0f172a;
+    color: white;
+    font-size: 1rem;
+    outline: none;
+}
+
+input:focus {
+    border-color: #38bdf8;
+}
+
+/* BOTÕES */
 button {
     background-color: #0284c7;
     color: white;
@@ -92,13 +126,56 @@ button {
     font-size: 0.95rem;
     font-weight: bold;
     transition: 0.3s;
+    margin-top: 8px;
 }
 
 button:hover {
     background-color: #0369a1;
 }
 
-/* Rodapé */
+/* RESULTADOS */
+.resultado {
+    margin-top: 18px;
+    padding: 15px;
+    border-radius: 8px;
+    background-color: #0f172a;
+    border-left: 3px solid #38bdf8;
+    color: #e2e8f0;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+/* LISTA DE DESPESAS */
+#listaDespesas {
+    list-style: none;
+    margin-top: 10px;
+}
+
+#listaDespesas li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background-color: #0f172a;
+    padding: 10px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    color: #cbd5e1;
+    overflow-wrap: anywhere;
+}
+
+#listaDespesas button {
+    background-color: #dc2626;
+    padding: 8px 10px;
+    margin: 0;
+    flex-shrink: 0;
+}
+
+#listaDespesas button:hover {
+    background-color: #991b1b;
+}
+
+/* RODAPÉ */
 footer {
     background-color: #0b1220;
     text-align: center;
@@ -107,18 +184,37 @@ footer {
     color: #94a3b8;
 }
 
-/* Celulares */
+/* TABLETS */
+@media (max-width: 800px) {
+    .ferramentas {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* CELULARES */
 @media (max-width: 600px) {
+    header {
+        padding: 35px 15px;
+    }
+
     header h1 {
         font-size: 1.6rem;
     }
 
-    .ferramentas {
-        grid-template-columns: 1fr;
-    }
-
     main {
         width: 92%;
+        margin: 25px auto;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    button {
+        width: 100%;
+    }
+
+    #listaDespesas button {
+        width: auto;
     }
 }
-
